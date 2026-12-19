@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="papilior_id — koleksi kerudung pilihan untuk gaya modest yang nyaman dan elegan.">
+  <meta name="theme-color" content="#f8f4ef">
+  <title>papilior_id — Modest Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">FREE SHIPPING untuk pembelian minimal Rp200.000 <span>✦</span> Temukan warna favoritmu hari ini</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      <a class="brand" href="#"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#beranda" class="active">Beranda</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Cari produk">⌕</button>
+        <button class="cart-button" id="cartToggle" aria-label="Buka keranjang">♡ <span>Keranjang</span><b id="cartCount">0</b></button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar"><input id="searchInput" type="search" placeholder="Cari warna atau nama kerudung..."><button id="closeSearch">✕</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> YOUR EVERYDAY HIJAB</p>
+        <h1>Nyaman dipakai,<br><em>cantik</em> setiap hari.</h1>
+        <p class="hero-desc">Temukan kerudung pilihan dengan warna yang menenangkan dan sentuhan nyaman untuk menemani setiap langkahmu.</p>
+        <div class="hero-actions"><a href="#koleksi" class="btn btn-dark">Jelajahi Koleksi <span>↗</span></a><a href="#tentang" class="text-link">Kenali papilior_id <span>→</span></a></div>
+        <div class="hero-note"><div class="avatar-stack"><i>✿</i><i>♡</i><i>✦</i></div><span>Simple looks, beautiful confidence.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"><img src="assets/products/product-001.jpg" alt="Model mengenakan kerudung warna sand"></div>
+        <div class="hero-stamp">MODEST<br><b>BEAUTY</b><br>EVERYDAY</div>
+        <div class="hero-caption"><span>01 / THE NEW EDIT</span><b>Soft tones, timeless style.</b></div>
+      </div>
+      <div class="hero-side-label">PAPILIOR_ID · EST. 2026</div>
+    </section>
+
+    <section class="benefits">
+      <div><span class="benefit-icon">✧</span><p><b>Nyaman Seharian</b><small>Dipilih untuk aktivitasmu</small></p></div>
+      <div><span class="benefit-icon">♡</span><p><b>Warna Timeless</b><small>Mudah dipadukan</small></p></div>
+      <div><span class="benefit-icon">♧</span><p><b>Quality First</b><small>Detail yang diperhatikan</small></p></div>
+      <div><span class="benefit-icon">⌁</span><p><b>Easy Shopping</b><small>Belanja lebih praktis</small></p></div>
+    </section>
+
+    <section class="collection section-wrap" id="koleksi">
+      <div class="section-heading">
+        <div><p class="eyebrow">CURATED FOR YOU</p><h2>Koleksi <em>pilihan</em></h2><p class="section-sub">Temukan warna dan gaya yang paling menggambarkan dirimu.</p></div>
+        <a class="text-link desktop-link" href="#koleksi">Lihat semua produk <span>→</span></a>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-chip selected" data-category="Semua">Semua</button>
+          <button class="filter-chip" data-category="Pashmina">Pashmina</button>
+          <button class="filter-chip" data-category="Segi Empat">Segi Empat</button>
+          <button class="filter-chip" data-category="Instant">Instant</button>
+        </div>
+        <label class="sort-control">Urutkan <select id="sortSelect"><option value="featured">Pilihan</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A-Z</option></select></label>
+      </div>
+      <div class="product-grid" id="productGrid"><div class="loading">Menyiapkan koleksi...</div></div>
+      <div class="catalog-footer"><span id="productCount">16 produk pilihan</span><button id="showMore" class="btn btn-outline">Muat ulang koleksi <span>↻</span></button></div>
+    </section>
+
+    <section class="editorial" id="tentang">
+      <div class="editorial-image"><img src="assets/products/product-017.jpg" alt="Inspirasi gaya hijab warna navy"></div>
+      <div class="editorial-copy"><p class="eyebrow">A LITTLE NOTE FROM US</p><h2>Gaya sederhana,<br><em>rasa percaya diri</em><br>yang istimewa.</h2><p>papilior_id hadir untuk menemani keseharianmu melalui pilihan kerudung yang mudah dikenakan, nyaman, dan punya warna yang selalu terasa tepat.</p><a href="#koleksi" class="btn btn-dark">Temukan favoritmu <span>↗</span></a></div>
+    </section>
+
+    <section class="newsletter" id="kontak"><p class="eyebrow">STAY IN THE LOOP</p><h2>Jadi yang pertama tahu <em>koleksi terbaru.</em></h2><p>Ikuti kabar warna baru, inspirasi gaya, dan penawaran spesial dari kami.</p><form id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Masukkan alamat email kamu" required><button type="submit">Gabung <span>→</span></button></form><small id="newsletterMessage">Dengan bergabung, kamu setuju menerima kabar dari papilior_id.</small></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top"><a class="brand footer-brand" href="#"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a><p>Everyday comfort, effortless beauty.</p><a class="back-top" href="#beranda">Kembali ke atas ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 papilior_id. All rights reserved.</span><span>Made with care ♡</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Keranjang <em>Belanja</em></h3></div><button class="close-btn" id="closeCart">✕</button></div>
+    <div class="cart-items" id="cartItems"><div class="empty-cart"><span>♡</span><h4>Keranjangmu masih kosong</h4><p>Yuk, temukan kerudung favoritmu.</p><button class="btn btn-dark" id="continueShopping">Mulai Belanja</button></div></div>
+    <div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><small>Ongkos kirim dihitung saat konfirmasi pesanan.</small><button class="btn btn-dark checkout-btn" id="checkoutBtn">Pesan via WhatsApp <span>↗</span></button></div>
+  </aside>
+
+  <div class="quick-modal" id="quickModal" role="dialog" aria-modal="true"><button class="close-btn modal-close" id="closeModal">✕</button><div id="quickContent"></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
