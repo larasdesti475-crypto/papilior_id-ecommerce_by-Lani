@@ -7,7 +7,7 @@ async function init() {
   if (configWarning(page)) return;
   const user = await requireLogin(); if (!user) return;
   if (!cart.length) {
-    page.innerHTML = `<div class="empty-state"><span class="big-icon">♡</span><h2>Keranjangmu masih kosong</h2><p>Pilih produk dulu yuk sebelum checkout.</p><a class="btn btn-dark" href="index.html#koleksi">Mulai belanja</a></div>`;
+    page.innerHTML = `<div class="empty-state"><span class="big-icon">♡</span><h2>Keranjangmu masih kosong</h2><p>Pilih produk dulu yuk sebelum checkout.</p><a class="btn btn-dark" href="./#koleksi">Mulai belanja</a></div>`;
     return;
   }
   [settings, profile] = await Promise.all([getSettings(), getProfile()]);
@@ -85,12 +85,12 @@ async function placeOrder(e) {
       msg.textContent = "Membuka halaman pembayaran...";
       try {
         const result = await payWithMidtrans(data.id);
-        location.href = `account.html?order=${data.id}&pay=${result}`;
+        location.href = `account?order=${data.id}&pay=${result}`;
       } catch (err) {
-        location.href = `account.html?order=${data.id}&pay=error`;
+        location.href = `account?order=${data.id}&pay=error`;
       }
     } else {
-      location.href = `account.html?order=${data.id}&new=1`;
+      location.href = `account?order=${data.id}&new=1`;
     }
   } catch (err) {
     msg.className = "form-msg err"; msg.textContent = friendlyError(err);

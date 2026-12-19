@@ -9,12 +9,12 @@ async function init() {
   const user = await requireLogin(); if (!user) return;
   const prof = await getProfile();
   if (prof?.role !== "admin") {
-    page.innerHTML = `<div class="empty-state"><h2>Khusus admin</h2><p>Akun <b>${esc(user.email)}</b> belum menjadi admin. Jalankan perintah SQL di PANDUAN-SETUP.md (langkah "Jadikan akunmu admin").</p><a class="btn btn-dark" href="index.html">Kembali ke toko</a></div>`;
+    page.innerHTML = `<div class="empty-state"><h2>Khusus admin</h2><p>Akun <b>${esc(user.email)}</b> belum menjadi admin. Jalankan perintah SQL di PANDUAN-SETUP.md (langkah "Jadikan akunmu admin").</p><a class="btn btn-dark" href="./">Kembali ke toko</a></div>`;
     return;
   }
   page.innerHTML = `
   <div class="account-head"><div><p class="eyebrow">ADMIN PANEL</p><h1 class="page-title">papilior<em>_id</em> admin</h1></div>
-    <div class="account-head-actions"><a class="btn btn-outline" href="index.html" target="_blank">Lihat toko ↗</a><button class="btn btn-outline" id="logoutBtn">Keluar</button></div></div>
+    <div class="account-head-actions"><a class="btn btn-outline" href="./" target="_blank">Lihat toko ↗</a><button class="btn btn-outline" id="logoutBtn">Keluar</button></div></div>
   <div class="stats" id="stats"></div>
   <div class="admin-tabs">${[["orders", "Pesanan"], ["products", "Produk & Stok"], ["settings", "Pengaturan"], ["newsletter", "Newsletter"]].map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
   <div id="tabBody"></div>`;

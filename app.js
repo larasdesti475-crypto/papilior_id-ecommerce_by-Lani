@@ -68,10 +68,10 @@ async function getProfile() {
 }
 async function requireLogin() {
   const u = await getUser();
-  if (!u) { location.href = `login.html?next=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}`; return null; }
+  if (!u) { location.href = `login?next=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}`; return null; }
   return u;
 }
-async function logout() { await sb.auth.signOut(); location.href = "index.html"; }
+async function logout() { await sb.auth.signOut(); location.href = "./"; }
 
 // ---------- Keranjang (disimpan di browser, harga final dihitung server) ----------
 let cart = [];
@@ -98,16 +98,16 @@ function renderShell(active = "") {
   <header class="site-header">
     <div class="header-inner">
       <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
-      <a class="brand" href="index.html"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a>
+      <a class="brand" href="./"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a>
       <nav class="main-nav" id="mainNav">
-        <a href="index.html#beranda" class="${active === "home" ? "active" : ""}">Beranda</a>
-        <a href="index.html#koleksi" class="${active === "shop" ? "active" : ""}">Koleksi</a>
-        <a href="index.html#tentang">Tentang Kami</a>
-        <a href="index.html#kontak">Kontak</a>
-        <a href="account.html" class="nav-mobile-only">Akun Saya</a>
+        <a href="./#beranda" class="${active === "home" ? "active" : ""}">Beranda</a>
+        <a href="./#koleksi" class="${active === "shop" ? "active" : ""}">Koleksi</a>
+        <a href="./#tentang">Tentang Kami</a>
+        <a href="./#kontak">Kontak</a>
+        <a href="account" class="nav-mobile-only">Akun Saya</a>
       </nav>
       <div class="header-actions">
-        <a class="account-link" id="accountLink" href="login.html">Masuk</a>
+        <a class="account-link" id="accountLink" href="login">Masuk</a>
         <button class="cart-button" id="cartToggle" aria-label="Buka keranjang">♡ <span>Keranjang</span><b id="cartCount">0</b></button>
       </div>
     </div>
@@ -118,7 +118,7 @@ function renderShell(active = "") {
   <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
     <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Keranjang <em>Belanja</em></h3></div><button class="close-btn" id="closeCart">✕</button></div>
     <div class="cart-items" id="cartItems"></div>
-    <div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><small>Ongkos kirim dihitung di halaman checkout.</small><a class="btn btn-dark checkout-btn" href="checkout.html">Checkout <span>→</span></a></div>
+    <div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><small>Ongkos kirim dihitung di halaman checkout.</small><a class="btn btn-dark checkout-btn" href="checkout">Checkout <span>→</span></a></div>
   </aside>
   <div class="toast" id="toast"></div>`);
 
@@ -133,7 +133,7 @@ function renderShell(active = "") {
   getSettings().then(s => { const el = $("#freeMin"); if (el) el.textContent = rupiah(s.free_shipping_min); });
   getProfile().then(p => {
     const link = $("#accountLink");
-    if (p) { link.textContent = p.role === "admin" ? "Admin" : "Akun"; link.href = p.role === "admin" ? "admin.html" : "account.html"; }
+    if (p) { link.textContent = p.role === "admin" ? "Admin" : "Akun"; link.href = p.role === "admin" ? "admin" : "account"; }
   });
 }
 function openCart() { $("#cartDrawer").classList.add("open"); $("#overlay").classList.add("show"); }
@@ -143,13 +143,13 @@ function renderCart() {
   const wrap = $("#cartItems"), summary = $("#cartSummary");
   if (!wrap) return;
   if (!cart.length) {
-    wrap.innerHTML = `<div class="empty-cart"><span>♡</span><h4>Keranjangmu masih kosong</h4><p>Yuk, temukan kerudung favoritmu.</p><a class="btn btn-dark" href="index.html#koleksi" id="continueShopping">Mulai Belanja</a></div>`;
+    wrap.innerHTML = `<div class="empty-cart"><span>♡</span><h4>Keranjangmu masih kosong</h4><p>Yuk, temukan kerudung favoritmu.</p><a class="btn btn-dark" href="./#koleksi" id="continueShopping">Mulai Belanja</a></div>`;
     summary.style.display = "none";
     $("#continueShopping").onclick = closeCart;
     return;
   }
   summary.style.display = "block";
-  wrap.innerHTML = cart.map(x => `<div class="cart-row"><a href="product.html?id=${x.id}"><img src="${esc(imgUrl(x.image))}" alt="${esc(x.name)}"></a><div><h4>${esc(x.name)}</h4><small>${esc(x.color)}</small><strong>${rupiah(x.price * x.qty)}</strong><div class="qty"><button data-qty="${x.id}" data-change="-1">−</button><span>${x.qty}</span><button data-qty="${x.id}" data-change="1">+</button></div></div><button class="remove-item" data-remove="${x.id}">✕</button></div>`).join("");
+  wrap.innerHTML = cart.map(x => `<div class="cart-row"><a href="product?id=${x.id}"><img src="${esc(imgUrl(x.image))}" alt="${esc(x.name)}"></a><div><h4>${esc(x.name)}</h4><small>${esc(x.color)}</small><strong>${rupiah(x.price * x.qty)}</strong><div class="qty"><button data-qty="${x.id}" data-change="-1">−</button><span>${x.qty}</span><button data-qty="${x.id}" data-change="1">+</button></div></div><button class="remove-item" data-remove="${x.id}">✕</button></div>`).join("");
   $("#cartSubtotal").textContent = rupiah(cartTotal());
   $$("[data-qty]", wrap).forEach(b => b.onclick = () => {
     const x = cart.find(x => x.id === +b.dataset.qty);

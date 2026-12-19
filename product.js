@@ -9,7 +9,7 @@ async function loadProduct() {
   const { data, error } = await sb.from("products")
     .select("*, product_images(id,url,sort_order)").eq("id", id).maybeSingle();
   if (error || !data) {
-    page.innerHTML = `<div class="empty-state"><h2>Produk tidak ditemukan</h2><p>Mungkin produk ini sudah tidak dijual.</p><a class="btn btn-dark" href="index.html#koleksi">Lihat koleksi</a></div>`;
+    page.innerHTML = `<div class="empty-state"><h2>Produk tidak ditemukan</h2><p>Mungkin produk ini sudah tidak dijual.</p><a class="btn btn-dark" href="./#koleksi">Lihat koleksi</a></div>`;
     return;
   }
   product = data;
@@ -24,7 +24,7 @@ function render() {
   const p = product, soldOut = p.stock <= 0;
   const discount = p.old_price > p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0;
   page.innerHTML = `
-  <nav class="breadcrumb"><a href="index.html">Beranda</a> / <a href="index.html#koleksi">${esc(p.category)}</a> / <span>${esc(p.name)}</span></nav>
+  <nav class="breadcrumb"><a href="./">Beranda</a> / <a href="./#koleksi">${esc(p.category)}</a> / <span>${esc(p.name)}</span></nav>
   <section class="pdp">
     <div class="gallery">
       <div class="thumbs" id="thumbs">${images.map((src, i) => `<button class="thumb ${i === 0 ? "active" : ""}" data-i="${i}"><img src="${esc(src)}" alt="Foto ${i + 1}"></button>`).join("")}</div>
@@ -56,7 +56,7 @@ function render() {
     $("#qMinus").onclick = () => { qty = Math.max(1, qty - 1); $("#qVal").textContent = qty; };
     $("#qPlus").onclick = () => { if (qty >= p.stock) return toast(`Stok tersisa ${p.stock}`); qty++; $("#qVal").textContent = qty; };
     $("#addBtn").onclick = () => { addToCart(p, qty); openCart(); };
-    $("#buyBtn").onclick = () => { addToCart(p, qty, true); location.href = "checkout.html"; };
+    $("#buyBtn").onclick = () => { addToCart(p, qty, true); location.href = "checkout"; };
   }
 }
 
@@ -100,8 +100,8 @@ async function loadRelated() {
     .eq("is_active", true).eq("category", product.category).neq("id", product.id).limit(4);
   if (!data?.length) return;
   $("#related").innerHTML = `<div class="section-heading"><div><p class="eyebrow">YOU MAY ALSO LIKE</p><h2>Produk <em>serupa</em></h2></div></div>
-  <div class="product-grid">${data.map(p => `<article class="product-card"><div class="product-image"><a class="img-link" href="product.html?id=${p.id}"><img loading="lazy" src="${esc(firstImage(p))}" alt="${esc(p.name)}"></a></div>
-  <a class="product-info" href="product.html?id=${p.id}"><span class="product-category">${esc(p.category)}</span><h3 class="product-name">${esc(p.name)}</h3><div class="product-price">${rupiah(p.price)}</div></a></article>`).join("")}</div>`;
+  <div class="product-grid">${data.map(p => `<article class="product-card"><div class="product-image"><a class="img-link" href="product?id=${p.id}"><img loading="lazy" src="${esc(firstImage(p))}" alt="${esc(p.name)}"></a></div>
+  <a class="product-info" href="product?id=${p.id}"><span class="product-category">${esc(p.category)}</span><h3 class="product-name">${esc(p.name)}</h3><div class="product-price">${rupiah(p.price)}</div></a></article>`).join("")}</div>`;
 }
 
 loadProduct();

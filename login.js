@@ -1,8 +1,8 @@
 // papilior_id — masuk, daftar, lupa password, atur ulang password
 renderShell();
 const card = $("#authCard");
-const next = (() => { const n = params.get("next") || ""; return /^[a-z-]+\.html(\?[^\s]*)?$/i.test(n) ? n : "account.html"; })();
-const here = new URL("login.html", location.href).href;
+const next = (() => { const n = params.get("next") || ""; return /^[a-z-]+(\.html)?(\?[^\s]*)?$/i.test(n) ? n : "account"; })();
+const here = new URL("login", location.href).href;
 let mode = params.get("mode") || "login";
 
 function view() {
@@ -59,7 +59,7 @@ async function submit(e) {
       const { error } = await sb.auth.updateUser({ password: fd.password });
       if (error) throw error;
       msg.className = "form-msg ok"; msg.textContent = "Password berhasil diganti. Mengalihkan...";
-      setTimeout(() => location.href = "account.html", 1200);
+      setTimeout(() => location.href = "account", 1200);
     }
   } catch (err) {
     msg.className = "form-msg err"; msg.textContent = friendlyError(err);

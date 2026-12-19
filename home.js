@@ -38,11 +38,11 @@ function renderProducts() {
     const soldOut = p.stock <= 0;
     const photos = (p.product_images || []).length;
     return `<article class="product-card ${soldOut ? "sold-out" : ""}" data-id="${p.id}">
-      <div class="product-image"><a class="img-link" href="product.html?id=${p.id}"><img loading="lazy" src="${esc(firstImage(p))}" alt="${esc(p.name)}"></a>
+      <div class="product-image"><a class="img-link" href="product?id=${p.id}"><img loading="lazy" src="${esc(firstImage(p))}" alt="${esc(p.name)}"></a>
         ${soldOut ? `<span class="product-tag tag-soldout">Stok Habis</span>` : p.tag ? `<span class="product-tag">${esc(p.tag)}</span>` : ""}
         ${photos > 1 ? `<span class="photo-count">▣ ${photos}</span>` : ""}
         ${soldOut ? "" : `<button class="quick-add" data-add="${p.id}">+ Tambah ke keranjang</button>`}</div>
-      <a class="product-info" href="product.html?id=${p.id}"><span class="product-category">${esc(p.category)}</span><h3 class="product-name">${esc(p.name)}</h3>
+      <a class="product-info" href="product?id=${p.id}"><span class="product-category">${esc(p.category)}</span><h3 class="product-name">${esc(p.name)}</h3>
         <div class="product-price">${rupiah(p.price)} ${p.old_price > p.price ? `<del>${rupiah(p.old_price)}</del>` : ""}</div>
         <div class="product-color">Warna: ${esc(p.color)}${p.stock > 0 && p.stock <= 5 ? ` · <span class="low-stock">Sisa ${p.stock}</span>` : ""}</div></a>
     </article>`;

@@ -57,11 +57,11 @@ function render() {
   const pf = profile || {};
   page.innerHTML = `
   <div class="account-head"><div><p class="eyebrow">MY ACCOUNT</p><h1 class="page-title">Halo, <em>${esc(pf.full_name || "kamu")}</em></h1></div>
-    <div class="account-head-actions">${pf.role === "admin" ? `<a class="btn btn-dark" href="admin.html">Admin panel</a>` : ""}<button class="btn btn-outline" id="logoutBtn">Keluar</button></div></div>
+    <div class="account-head-actions">${pf.role === "admin" ? `<a class="btn btn-dark" href="admin">Admin panel</a>` : ""}<button class="btn btn-outline" id="logoutBtn">Keluar</button></div></div>
   ${payMessage()}
   <div class="account-grid">
     <section><h3 class="sub-title">Pesanan saya</h3>
-      ${orders.length ? orders.map(o => orderCard(o, o.id === focus || (!focus && o === orders[0] && o.status === "menunggu_pembayaran"))).join("") : `<div class="empty-state small"><p>Belum ada pesanan.</p><a class="btn btn-dark" href="index.html#koleksi">Mulai belanja</a></div>`}
+      ${orders.length ? orders.map(o => orderCard(o, o.id === focus || (!focus && o === orders[0] && o.status === "menunggu_pembayaran"))).join("") : `<div class="empty-state small"><p>Belum ada pesanan.</p><a class="btn btn-dark" href="./#koleksi">Mulai belanja</a></div>`}
     </section>
     <aside class="panel"><h3>Profil & alamat</h3>
       <form id="profileForm" class="form-grid one">
@@ -73,7 +73,7 @@ function render() {
         <label>Kode pos<input name="postal_code" value="${esc(pf.postal_code)}"></label>
         <button class="btn btn-dark wide" type="submit">Simpan profil</button>
       </form>
-      <a class="small-link" href="login.html?mode=forgot">Ganti password</a>
+      <a class="small-link" href="login?mode=forgot">Ganti password</a>
     </aside>
   </div>`;
 
