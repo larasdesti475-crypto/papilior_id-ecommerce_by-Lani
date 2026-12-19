@@ -10,26 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shop.css">
 </head>
 <body>
-  <div class="announcement">FREE SHIPPING untuk pembelian minimal Rp200.000 <span>✦</span> Temukan warna favoritmu hari ini</div>
-  <header class="site-header">
-    <div class="header-inner">
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
-      <a class="brand" href="#"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a>
-      <nav class="main-nav" id="mainNav">
-        <a href="#beranda" class="active">Beranda</a>
-        <a href="#koleksi">Koleksi</a>
-        <a href="#tentang">Tentang Kami</a>
-        <a href="#kontak">Kontak</a>
-      </nav>
-      <div class="header-actions">
-        <button class="icon-btn" id="searchToggle" aria-label="Cari produk">⌕</button>
-        <button class="cart-button" id="cartToggle" aria-label="Buka keranjang">♡ <span>Keranjang</span><b id="cartCount">0</b></button>
-      </div>
-    </div>
-    <div class="search-bar" id="searchBar"><input id="searchInput" type="search" placeholder="Cari warna atau nama kerudung..."><button id="closeSearch">✕</button></div>
-  </header>
+  <div id="siteHeader"></div>
 
   <main>
     <section class="hero" id="beranda">
@@ -60,6 +44,7 @@
         <div><p class="eyebrow">CURATED FOR YOU</p><h2>Koleksi <em>pilihan</em></h2><p class="section-sub">Temukan warna dan gaya yang paling menggambarkan dirimu.</p></div>
         <a class="text-link desktop-link" href="#koleksi">Lihat semua produk <span>→</span></a>
       </div>
+      <div class="shop-search"><input id="searchInput" type="search" placeholder="Cari warna atau nama kerudung..."></div>
       <div class="shop-toolbar">
         <div class="filters" id="filters">
           <button class="filter-chip selected" data-category="Semua">Semua</button>
@@ -70,7 +55,7 @@
         <label class="sort-control">Urutkan <select id="sortSelect"><option value="featured">Pilihan</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A-Z</option></select></label>
       </div>
       <div class="product-grid" id="productGrid"><div class="loading">Menyiapkan koleksi...</div></div>
-      <div class="catalog-footer"><span id="productCount">16 produk pilihan</span><button id="showMore" class="btn btn-outline">Muat ulang koleksi <span>↻</span></button></div>
+      <div class="catalog-footer"><span id="productCount"></span><button id="showMore" class="btn btn-outline">Tampilkan semua <span>↻</span></button></div>
     </section>
 
     <section class="editorial" id="tentang">
@@ -82,19 +67,13 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-top"><a class="brand footer-brand" href="#"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a><p>Everyday comfort, effortless beauty.</p><a class="back-top" href="#beranda">Kembali ke atas ↑</a></div>
-    <div class="footer-bottom"><span>© 2026 papilior_id. All rights reserved.</span><span>Made with care ♡</span></div>
+    <div class="footer-top"><a class="brand footer-brand" href="index.html"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a><p>Everyday comfort, effortless beauty.</p><a class="back-top" href="#beranda">Kembali ke atas ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 papilior_id. All rights reserved.</span><span><a href="account.html">Akun Saya</a> · <a href="#" id="footerWa">WhatsApp</a></span></div>
   </footer>
 
-  <div class="overlay" id="overlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
-    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Keranjang <em>Belanja</em></h3></div><button class="close-btn" id="closeCart">✕</button></div>
-    <div class="cart-items" id="cartItems"><div class="empty-cart"><span>♡</span><h4>Keranjangmu masih kosong</h4><p>Yuk, temukan kerudung favoritmu.</p><button class="btn btn-dark" id="continueShopping">Mulai Belanja</button></div></div>
-    <div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><small>Ongkos kirim dihitung saat konfirmasi pesanan.</small><button class="btn btn-dark checkout-btn" id="checkoutBtn">Pesan via WhatsApp <span>↗</span></button></div>
-  </aside>
-
-  <div class="quick-modal" id="quickModal" role="dialog" aria-modal="true"><button class="close-btn modal-close" id="closeModal">✕</button><div id="quickContent"></div></div>
-  <div class="toast" id="toast"></div>
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

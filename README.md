@@ -1,51 +1,59 @@
 # papilior_id — Website E-commerce
 
-Website katalog kerudung responsive berbasis HTML, CSS, dan JavaScript. Tidak membutuhkan instalasi Node.js atau database untuk menjalankan versi katalog ini.
+Toko online kerudung **papilior_id**: Pashmina, Segi Empat, dan Instant.
+
+**Demo:** https://larasdesti475-crypto.github.io/papilior_id-ecommerce_by-Lani/
 
 ## Fitur
-- Tampilan responsive desktop dan mobile
-- Katalog produk dengan foto asli dari file ZIP yang diberikan
-- Filter kategori: Pashmina, Segi Empat, Instant
-- Pencarian produk dan pengurutan harga/nama
-- Quick view produk
-- Keranjang belanja tersimpan di browser (localStorage)
-- Checkout melalui WhatsApp
-- Form newsletter demo
 
-## Menjalankan di komputer
-1. Ekstrak ZIP project.
-2. Buka folder `kerudung-ecommerce`.
-3. Jalankan dengan Live Server di VS Code, atau gunakan Python:
-   `python -m http.server 8000`
-4. Buka `http://localhost:8000`.
+**Untuk pembeli**
+- Katalog produk dengan filter kategori, pencarian, dan urutan harga/nama
+- Halaman detail produk dengan **galeri banyak foto** yang bisa digeser/di-scroll, thumbnail, dan mode perbesar (zoom)
+- Info stok real-time (stok menipis / habis)
+- Keranjang belanja
+- **Daftar & login akun**, termasuk lupa password
+- Checkout dengan alamat pengiriman (bisa disimpan untuk belanja berikutnya)
+- **Pembayaran online via Midtrans** (QRIS, GoPay, ShopeePay, OVO, Virtual Account) atau **transfer manual**
+- Gratis ongkir otomatis di atas nominal tertentu
+- Halaman **Akun Saya**: riwayat pesanan, status, nomor resi, bayar ulang, dan batalkan pesanan
 
-> Disarankan menggunakan Live Server / local server karena katalog dibaca dari `assets/products.json`.
+**Untuk admin**
+- Dashboard ringkas: pesanan perlu diproses, pendapatan, stok menipis
+- Kelola pesanan: ubah status (Dibayar → Diproses → Dikirim → Selesai) dan isi nomor resi
+- Kelola produk: tambah/edit/hapus, upload banyak foto, atur urutan foto, dan update stok cepat
+- Pengaturan toko: nomor WhatsApp, rekening, ongkir, dan aktif/nonaktif Midtrans
+- Daftar email pelanggan newsletter
 
-## Upload ke GitHub Pages
-1. Buat repository baru di GitHub, misalnya `papilior-id-store`.
-2. Upload seluruh isi folder ini (file `index.html`, `style.css`, `script.js`, folder `assets`).
-3. Buka **Settings → Pages**.
-4. Pada **Build and deployment**, pilih **Deploy from a branch**.
-5. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-6. Tunggu proses deployment selesai. GitHub akan memberikan URL website.
+## Teknologi
+- HTML, CSS, JavaScript (tanpa framework), di-host di **GitHub Pages**
+- **Supabase**: database PostgreSQL, login/auth, penyimpanan foto, dan Edge Functions
+- **Midtrans Snap** untuk payment gateway
 
-## Pengaturan sebelum dipakai berjualan
-- Buka `script.js`, cari `6281234567890`, lalu ganti dengan nomor WhatsApp toko. Gunakan format kode negara tanpa tanda `+`, spasi, atau strip.
-- Periksa kembali nama produk, kategori, warna, dan harga di `assets/products.json`.
-- Harga yang tersedia saat ini adalah contoh awal dan perlu disesuaikan dengan harga jual sebenarnya.
-- Checkout WhatsApp belum memproses pembayaran otomatis. Website ini adalah storefront front-end; integrasi payment gateway, stok real-time, login, dan dashboard admin memerlukan backend/database.
+## Keamanan
+- Harga dan total pesanan dihitung di **server** (tidak bisa diubah dari browser)
+- Stok dikunci saat checkout, jadi tidak bisa terjual melebihi stok
+- Row Level Security: pembeli hanya bisa melihat pesanannya sendiri, dan hanya admin yang bisa mengubah produk/pesanan
+- Notifikasi pembayaran Midtrans diverifikasi dengan signature key
 
-## Struktur folder
-```text
-kerudung-ecommerce/
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-└── assets/
-    ├── products.json
-    └── products/
-        ├── product-001.jpg
-        ├── product-002.jpg
-        └── ... (79 foto)
+## Struktur
 ```
+├── index.html        Beranda & katalog
+├── product.html      Detail produk + galeri
+├── login.html        Masuk / daftar / lupa password
+├── checkout.html     Checkout & pembayaran
+├── account.html      Akun & riwayat pesanan
+├── admin.html        Admin panel
+├── config.js         Kunci Supabase & Midtrans (yang aman untuk publik)
+├── style.css, shop.css
+├── js/               Kode JavaScript tiap halaman
+├── assets/products/  Foto produk
+└── supabase/
+    ├── database.sql  Struktur database + data awal
+    └── functions/    create-payment & midtrans-webhook (Midtrans)
+```
+
+## Setup
+Lihat **[PANDUAN-SETUP.md](PANDUAN-SETUP.md)**.
+
+---
+Dibuat oleh Lani · © 2026 papilior_id
