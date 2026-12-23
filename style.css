@@ -4,3 +4,4 @@
 
 /* papilior_id wordmark refinement */
 .brand{font-family:var(--sans);font-size:19px;letter-spacing:-.055em;font-weight:700}.brand-light{font-weight:400}.brand small{letter-spacing:.16em}
+.brand-logo{height:50px;width:auto;display:block}.footer-brand .brand-logo{box-sizing:border-box;width:58px;height:58px;padding:7px;object-fit:contain;background:var(--cream);border-radius:50%}@media(max-width:650px){.site-header .brand-logo{height:42px}}

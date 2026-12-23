@@ -98,7 +98,7 @@ function renderShell(active = "") {
   <header class="site-header">
     <div class="header-inner">
       <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
-      <a class="brand" href="./"><span class="brand-mark">r.</span><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a>
+      <a class="brand" href="./"><img class="brand-logo" src="logo.png" alt=""><span>papilior<span class="brand-light">_id</span><small>MODEST FASHION STORE</small></span></a>
       <nav class="main-nav" id="mainNav">
         <a href="./#beranda" class="${active === "home" ? "active" : ""}">Beranda</a>
         <a href="./#koleksi" class="${active === "shop" ? "active" : ""}">Koleksi</a>
